@@ -10270,7 +10270,10 @@ class _CalendarViewState extends State<_CalendarView>
           appointmentView.maxPositions == -1;
     }
 
-    final DateTime getDate = _getDateFromPosition(xPosition, yPosition, 0)!;
+    final DateTime? getDate = _getDateFromPosition(xPosition, yPosition, 0);
+    if (getDate == null) {
+      return null;
+    }
 
     if (appointmentView == null) {
       final int currentMonth =
@@ -10392,8 +10395,14 @@ class _CalendarViewState extends State<_CalendarView>
       }
 
       widget.updateCalendarState(_updateCalendarStateDetails);
-      final DateTime selectedDate =
-          _getDateFromPosition(xDetails, yDetails - viewHeaderHeight, 0)!;
+      final DateTime? selectedDate = _getDateFromPosition(
+        xDetails,
+        yDetails - viewHeaderHeight,
+        0,
+      );
+      if (selectedDate == null) {
+        return null;
+      }
       if (appointmentView == null) {
         if (!isDateWithInDateRange(
               widget.calendar.minDate,
@@ -10621,8 +10630,14 @@ class _CalendarViewState extends State<_CalendarView>
     final AppointmentView? appointmentView = _appointmentLayout
         .getAppointmentViewOnPoint(xPosition, yPosition);
 
-    final DateTime getDate =
-        _getDateFromPosition(xDetails, yDetails - viewHeaderHeight, 0)!;
+    final DateTime? getDate = _getDateFromPosition(
+      xDetails,
+      yDetails - viewHeaderHeight,
+      0,
+    );
+    if (getDate == null) {
+      return null;
+    }
 
     if (appointmentView == null) {
       /// Return calendar details while the [getCalendarDetailsAtOffset]
